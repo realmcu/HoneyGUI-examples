@@ -1,0 +1,14 @@
+# CI build scripts: per-stage reports
+ci_build_scripts/test_report.txt
+ci_build_scripts/build_errors*.log
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Editor config
+.vscode/
+
+# Object and dependency files: SCons builds next to the sources
+*.o
+*.d
