@@ -1,0 +1,25 @@
+name: Notify HoneyGUI
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger the HoneyGUI publish workflow
+        env:
+          TOKEN: ${{ secrets.HONEYGUI_TOKEN }}
+          SHA: ${{ github.sha }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+              echo "HONEYGUI_TOKEN is not set; skipping"
+              exit 0
+          fi
+          curl -fsS -X POST \
+              -H "Authorization: Bearer $TOKEN" \
+              -H "Accept: application/vnd.github+json" \
+              -d "{\"event_type\":\"examples-updated\",\"client_payload\":{\"sha\":\"$SHA\"}}" \
+              https://api.github.com/repos/realmcu/HoneyGUI/dispatches
