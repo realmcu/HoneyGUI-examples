@@ -1,0 +1,24 @@
+name: Notify HoneyGUI
+
+on:
+  push:
+    branches: [nano]
+  workflow_dispatch:
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger the HoneyGUI publish workflow
+        env:
+          TOKEN: ${{ secrets.HONEYGUI_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+              echo "HONEYGUI_TOKEN is not set; skipping"
+              exit 0
+          fi
+          curl -fsS -X POST \
+              -H "Authorization: Bearer $TOKEN" \
+              -H "Accept: application/vnd.github+json" \
+              -d '{"ref":"nano"}' \
+              https://api.github.com/repos/realmcu/HoneyGUI/actions/workflows/publish-example-submodule.yml/dispatches
