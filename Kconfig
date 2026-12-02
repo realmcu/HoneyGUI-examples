@@ -2,7 +2,7 @@
 #
 # This file lives next to the demos it describes, so adding a demo here is
 # the only change needed to make it selectable. The engine repository pulls
-# it in with an optional source (osource) from its own Kconfig.gui, which is
+# it in with an optional source (orsource) from its own Kconfig.gui, which is
 # why the demos disappear from menuconfig when this directory is not present.
 #
 # Every entry selects REALTEK_BUILD_EXAMPLE_ANY, a symbol the engine defines.
@@ -13,10 +13,8 @@ choice
     prompt "Select HoneyGUI Demo"
     default REALTEK_BUILD_EXAMPLE_IMAGE_WIDGET
     optional
-    depends on !REALTEK_BUILD_HONEYGUI_APP
     help
       Select one demo to build (mutually exclusive, or select none).
-      Cannot be selected when Build HoneyGUI APP is enabled.
 
 config REALTEK_BUILD_EXAMPLE_IMAGE_WIDGET
     bool "Image Widget Demo"

@@ -110,12 +110,6 @@ DEMO_CONFIGS = (
     ("REALTEK_BUILD_PARTICLE_DEMO", "Particle System Demo", "widget"),
 )
 
-# These Kconfig choices intentionally have no build descriptions or configs.
-UNSUPPORTED_DEMOS = (
-    ("REALTEK_BUILD_TEST", "GUI Test"),
-    ("REALTEK_BUILD_HONEYGUI_AUTO_TEST", "GUI Auto Test"),
-)
-
 
 # --------------------------------------------------------- static configs ---
 
@@ -215,7 +209,6 @@ def validate_static_configs():
     errors = []
     expected_paths = set()
     demo_symbols = {symbol for symbol, _, _ in DEMO_CONFIGS}
-    demo_symbols.update(symbol for symbol, _ in UNSUPPORTED_DEMOS)
     for symbol, _, owner in DEMO_CONFIGS:
         path = demo_config_path(symbol, owner)
         expected_paths.add(path)
@@ -422,11 +415,6 @@ def build_demos(category, build_system, jobs):
         return 1
 
     report = Report(title)
-    for _, display in UNSUPPORTED_DEMOS:
-        report.skip(label, display, "No build description or static config")
-        print("[SKIP] {}: no build description or static config".format(
-            display))
-
     snapshot = snapshot_config_files()
     try:
         for symbol, display, owner in DEMO_CONFIGS:
