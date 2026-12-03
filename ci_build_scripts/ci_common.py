@@ -84,6 +84,7 @@ DEMO_CONFIGS = (
     ("REALTEK_BUILD_REAL_ROBOT_GLTF_3D", "3D Robot GLTF Demo", "widget"),
     ("REALTEK_BUILD_REAL_SEAWATER_3D", "3D Seawater Demo", "widget"),
     ("REALTEK_BUILD_REAL_VIEW", "View Demo", "widget"),
+    ("REALTEK_BUILD_VIEW_ENTRANCE_DEMO", "View Entrance Demo", "widget"),
     ("REALTEK_BUILD_EXAMPLE_LIST_WIDGET", "List Widget Demo", "widget"),
     ("REALTEK_BUILD_EXAMPLE_CARD_LIST_WIDGET",
      "Card List Widget Demo", "widget"),

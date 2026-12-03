@@ -123,6 +123,15 @@ config REALTEK_BUILD_REAL_VIEW
     help
       HoneyGUI View Demo
 
+config REALTEK_BUILD_VIEW_ENTRANCE_DEMO
+    bool "View Entrance Demo"
+    select REALTEK_BUILD_EXAMPLE_ANY
+    select REALTEK_GUI_WIDGET_VIEW
+    select REALTEK_GUI_WIDGET_GEOMETRY
+    help
+      HoneyGUI View Entrance Demo - the nine entrance motion styles on one
+      dashboard page, tap a tile to replay the entrance with that style.
+
 config REALTEK_BUILD_EXAMPLE_LIST_WIDGET
     bool "List Widget Demo"
     select REALTEK_BUILD_EXAMPLE_ANY
