@@ -299,4 +299,13 @@ config REALTEK_BUILD_PARTICLE_DEMO
       HoneyGUI Particle System Demo - includes firework, trail, touch,
       snow and bubble effects examples
 
+config REALTEK_BUILD_SCRIBBLE_DEMO
+    bool "Scribble Handwriting Demo"
+    select REALTEK_BUILD_EXAMPLE_ANY
+    select REALTEK_GUI_KIT_SCRIBBLE
+    select REALTEK_GUI_WIDGET_GEOMETRY
+    help
+      Apple Watch style dot-matrix handwriting pad. Needs a lower heap
+      (PSRAM): the 410x326 pad holds two A8 layers, about 267 KB.
+
 endchoice

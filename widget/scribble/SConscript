@@ -1,0 +1,19 @@
+# for module compiling
+import os
+import sys
+
+from building import *
+
+cwd = GetCurrentDir()
+inc = [cwd]
+src = ['example_scribble.c']
+
+if GetDepend(['CONFIG_REALTEK_BUILD_SCRIBBLE_DEMO']):
+    CPPDEFINES = ['DRV_LCD_WIDTH=410']
+    CPPDEFINES += ['DRV_LCD_HEIGHT=502']
+    CPPDEFINES += ['DRV_PIXEL_BITS=16']
+    objs = DefineGroup('example/widget', src, depend = [''], CPPPATH = inc, CPPDEFINES = CPPDEFINES)
+else:
+    objs = []
+
+Return('objs')

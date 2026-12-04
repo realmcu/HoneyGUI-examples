@@ -108,6 +108,7 @@ DEMO_CONFIGS = (
     ("REALTEK_BUILD_HML_DESIGNER",
      "HML Designer Application", "application"),
     ("REALTEK_BUILD_PARTICLE_DEMO", "Particle System Demo", "widget"),
+    ("REALTEK_BUILD_SCRIBBLE_DEMO", "Scribble Handwriting Demo", "widget"),
 )
 
 
