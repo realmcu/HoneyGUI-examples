@@ -143,7 +143,7 @@ config REALTEK_BUILD_EXAMPLE_LIST_WIDGET
 config REALTEK_BUILD_EXAMPLE_CARD_LIST_WIDGET
     bool "Card List Widget Demo"
     select REALTEK_BUILD_EXAMPLE_ANY
-    select REALTEK_GUI_KIT_CARD_LIST
+    select REALTEK_GUI_WIDGET_CARD_LIST
     select REALTEK_GUI_WIDGET_GEOMETRY
     help
       HoneyGUI Card List Demo: 3-D perspective carousel with inertia scrolling,
@@ -153,7 +153,7 @@ config REALTEK_BUILD_EXAMPLE_MENU_CELLULAR_WIDGET
     bool "Menu Cellular Widget Demo"
     select REALTEK_BUILD_EXAMPLE_ANY
     select REALTEK_GUI_WIDGET_CANVAS
-    select REALTEK_GUI_KIT_MENU_CELLULAR
+    select REALTEK_GUI_WIDGET_MENU_CELLULAR
     help
       HoneyGUI Menu Cellular Demo
 
@@ -258,8 +258,8 @@ config REALTEK_BUILD_GUI_410_502_DEMO
     select REALTEK_GUI_WIDGET_GLASS
     select REALTEK_GUI_WIDGET_VIDEO
     select REALTEK_GUI_WIDGET_QBCODE
-    select REALTEK_GUI_KIT_SOCCER
-    select REALTEK_GUI_KIT_MENU_CELLULAR
+    select REALTEK_GUI_WIDGET_SOCCER
+    select REALTEK_GUI_WIDGET_MENU_CELLULAR
     help
       HoneyGUI Demo for 410x502 resolution
 
