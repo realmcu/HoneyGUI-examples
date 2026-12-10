@@ -317,4 +317,21 @@ config REALTEK_BUILD_SCRIBBLE_DEMO
       Apple Watch style dot-matrix handwriting pad. Needs a lower heap
       (PSRAM): the 410x326 pad holds two A8 layers, about 267 KB.
 
+config REALTEK_BUILD_AUDIO_VISUALIZER_DEMO
+    bool "Audio Visualizer Demo"
+    select REALTEK_BUILD_EXAMPLE_ANY
+    select REALTEK_GUI_WIDGET_CANVAS
+    help
+      Circular audio visualizer: waveform bars, transient glow and shards
+      around a ring, driven by a built-in 16 kHz IMA ADPCM clip (about
+      113 KB of const data). No audio output is needed.
+
+config REALTEK_BUILD_RING_RIPPLE_DEMO
+    bool "Ring Ripple Demo"
+    select REALTEK_BUILD_EXAMPLE_ANY
+    help
+      Tinted rings born at the center, expanding and fading, drawn from a
+      pre-baked A4 + RLE frame pack (about 2.7 MB) in the ROMFS image
+      example/widget/ring_ripple/root_image/root_0x704D1400.bin.
+
 endchoice

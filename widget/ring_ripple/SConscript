@@ -1,0 +1,23 @@
+# for module compiling
+import os
+import sys
+
+from building import *
+
+cwd = GetCurrentDir()
+inc = [cwd]
+src = ['example_ring_ripple.c', 'ring_ripple.c']
+
+if GetDepend(['CONFIG_REALTEK_BUILD_RING_RIPPLE_DEMO']):
+    CPPDEFINES = ['DRV_LCD_WIDTH=466']
+    CPPDEFINES += ['DRV_LCD_HEIGHT=466']
+    CPPDEFINES += ['DRV_PIXEL_BITS=16']
+    CPPDEFINES += ['DRV_LCD_CORNER_RADIUS=-1']
+    # screenshot tests: freeze the effect at a given time, e.g. RING_RIPPLE_FIXED_MS=2400
+    if os.environ.get('RING_RIPPLE_FIXED_MS'):
+        CPPDEFINES += ['RING_RIPPLE_FIXED_MS=' + os.environ['RING_RIPPLE_FIXED_MS']]
+    objs = DefineGroup('example/widget', src, depend = [''], CPPPATH = inc, CPPDEFINES = CPPDEFINES)
+else:
+    objs = []
+
+Return('objs')

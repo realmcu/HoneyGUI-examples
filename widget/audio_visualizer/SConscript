@@ -1,0 +1,20 @@
+# for module compiling
+import os
+import sys
+
+from building import *
+
+cwd = GetCurrentDir()
+inc = [cwd]
+src = ['example_audio_visualizer.c', 'audio_vis.c', 'audio_vis_clip.c']
+
+if GetDepend(['CONFIG_REALTEK_BUILD_AUDIO_VISUALIZER_DEMO']):
+    CPPDEFINES = ['DRV_LCD_WIDTH=466']
+    CPPDEFINES += ['DRV_LCD_HEIGHT=466']
+    CPPDEFINES += ['DRV_PIXEL_BITS=16']
+    CPPDEFINES += ['DRV_LCD_CORNER_RADIUS=-1']
+    objs = DefineGroup('example/widget', src, depend = [''], CPPPATH = inc, CPPDEFINES = CPPDEFINES)
+else:
+    objs = []
+
+Return('objs')
