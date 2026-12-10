@@ -1534,6 +1534,29 @@ audio_vis_t *audio_vis_create(gui_obj_t *parent, const char *name,
     return v;
 }
 
+void audio_vis_destroy(audio_vis_t *vis)
+{
+    if (vis == NULL)
+    {
+        return;
+    }
+    if (vis->ring_draw != NULL)
+    {
+        gui_free(vis->ring_draw->data);
+        gui_free(vis->ring_draw);
+    }
+    if (vis->frame_draw != NULL)
+    {
+        gui_free(vis->frame_draw->data);
+        gui_free(vis->frame_draw);
+    }
+    if (s_vis == vis)
+    {
+        s_vis = NULL;
+    }
+    gui_free(vis);
+}
+
 void audio_vis_set_feed(audio_vis_t *vis, audio_vis_feed_cb_t cb, void *user)
 {
     vis->feed = cb;

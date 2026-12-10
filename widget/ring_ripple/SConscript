@@ -6,7 +6,7 @@ from building import *
 
 cwd = GetCurrentDir()
 inc = [cwd]
-src = ['example_ring_ripple.c', 'ring_ripple.c']
+src = ['example_ring_ripple.c', 'ring_ripple_demo.c', 'ring_ripple.c']
 
 if GetDepend(['CONFIG_REALTEK_BUILD_RING_RIPPLE_DEMO']):
     CPPDEFINES = ['DRV_LCD_WIDTH=466']

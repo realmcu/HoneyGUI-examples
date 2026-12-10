@@ -9,6 +9,7 @@ cmake_minimum_required(VERSION 3.10)
 if(CONFIG_REALTEK_BUILD_RING_RIPPLE_DEMO)
     target_sources(${GUI_TARGET_NAME} PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}/example_ring_ripple.c
+        ${CMAKE_CURRENT_SOURCE_DIR}/ring_ripple_demo.c
         ${CMAKE_CURRENT_SOURCE_DIR}/ring_ripple.c
     )
     target_include_directories(${GUI_TARGET_NAME} PUBLIC

@@ -9,6 +9,7 @@ cmake_minimum_required(VERSION 3.10)
 if(CONFIG_REALTEK_BUILD_AUDIO_VISUALIZER_DEMO)
     target_sources(${GUI_TARGET_NAME} PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}/example_audio_visualizer.c
+        ${CMAKE_CURRENT_SOURCE_DIR}/audio_vis_demo.c
         ${CMAKE_CURRENT_SOURCE_DIR}/audio_vis.c
         ${CMAKE_CURRENT_SOURCE_DIR}/audio_vis_clip.c
     )
