@@ -22,6 +22,7 @@
  * 3. Mixed: normal words + one oversized word
  * 4. Oversized word at the beginning then normal text
  * 5. Small words, multiple spaces, newlines, right-aligned
+ * 6. Chinese text - character-level wrap, no inter-word space
  *
  * Easter egg - where do these words come from?
  *   Case 1: Article 18, Universal Declaration of Human Rights (1948)
@@ -88,4 +89,25 @@ void text_wordwrap_test(void)
     gui_text_set(t5, text_edge, GUI_FONT_SRC_BMP, APP_COLOR_RED, strlen(text_edge), font_height);
     gui_text_mode_set(t5, MULTI_RIGHT);
     gui_text_wordwrap_set(t5, true);
+
+    /* Case 6: Chinese - no inter-word space, must break between characters
+     * instead of moving the whole run to the next line.
+     * Text: "Li Ti Sheng Lu Yin Xu Tong Guo USB Lian Jie, Jiang Zuo You Er Ji..."
+     * The last line may fall off a 480 px screen; the wrap points are what
+     * this case guards. */
+    char *text_cjk =
+        "\xE7\xAB\x8B\xE4\xBD\x93\xE5\xA3\xB0\xE5\xBD\x95\xE9\x9F\xB3"
+        "\xE9\x9C\x80\xE9\x80\x9A\xE8\xBF\x87\x20\x55\x53\x42\x20"
+        "\xE8\xBF\x9E\xE6\x8E\xA5\xEF\xBC\x8C\xE5\xB0\x86\xE5\xB7\xA6"
+        "\xE5\x8F\xB3\xE8\x80\xB3\xE6\x9C\xBA\xE9\xBA\xA6\xE5\x85\x8B"
+        "\xE9\xA3\x8E\xE4\xBD\x9C\xE4\xB8\xBA\xE7\x8B\xAC\xE7\xAB\x8B"
+        "\xE5\xA3\xB0\xE9\x81\x93\xEF\xBC\x8C\xE6\x8D\x95\xE6\x8D\x89"
+        "\xE6\xB2\x89\xE6\xB5\xB8\xE5\xBC\x8F\x20\x33\x36\x30\x20"
+        "\xE5\xBA\xA6\xE5\xA3\xB0\xE9\x9F\xB3\xE3\x80\x82";
+    gui_text_t *t6 = gui_text_create(gui_obj_get_root(), "wrap_cjk", 0,
+                                     gui_get_screen_height() - font_height, gui_get_screen_width(), 0);
+    gui_text_set(t6, text_cjk, GUI_FONT_SRC_BMP, APP_COLOR_WHITE, strlen(text_cjk), font_height);
+    gui_text_type_set(t6, fontharmonysc, FONT_SRC_MEMADDR);
+    gui_text_mode_set(t6, MULTI_LEFT);
+    gui_text_wordwrap_set(t6, true);
 }
